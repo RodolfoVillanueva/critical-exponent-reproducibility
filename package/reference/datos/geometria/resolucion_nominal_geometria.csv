@@ -1,0 +1,13 @@
+row,route_censal,sigma_beta,sigma_gamma,K_min,resuelve_l1_disjuncion,resuelve_l1_explicito,resuelve_l2,par_limitante_domina,concuerda_disjuncion_explicito
+M001,KF,0.006,0.005,6.397968505822942,True,True,True,True,True
+M002,KF,0.003,0.03,2.7781727866919548,True,True,True,True,True
+M003,KF,0.004,0.015,2.1326561686076473,True,True,True,True,True
+M004,KFP,0.004,0.008,3.998730316139339,True,True,True,True,True
+M005,MAP,0.005,0.012,2.665820210759559,True,True,True,True,True
+M006,abstract,0.001,0.003,10.663280843038237,True,True,True,True,True
+M009,KF,0.004,0.006,5.331640421519118,True,True,True,True,True
+M010,KF/MAP,0.02,0.08,0.41672591800379316,False,False,False,True,True
+M017,KF,0.003,0.009,3.5544269476794126,True,True,True,True,True
+M018,MAP,0.008,0.001,31.98984252911471,True,True,True,True,True
+M019,iMAP,0.008,0.009,3.5544269476794126,True,True,True,True,True
+M015,KF,0.001,0.005,8.334518360075863,True,True,True,True,True

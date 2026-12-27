@@ -1,0 +1,26 @@
+unidad,estudio,metodo,origen_estimacion_delta,categoria,doi
+A001,"Lin et al., 2017",MAP-text,"Widom, par MAP (1+γ/β)",widom,10.1103/PhysRevB.95.245212
+A001,"Lin et al., 2017",KF-text,"Widom, par KF (1+γ/β)",widom,10.1103/PhysRevB.95.245212
+A002,"Liu y Petrovic, 2017",MAP,"Widom, par MAP",widom,10.1103/PhysRevB.96.054406
+A002,"Liu y Petrovic, 2017",KF,"Widom, par KF",widom,10.1103/PhysRevB.96.054406
+A003,"Liu, Ivanovski y Petrovic, 2017",MAP,"Widom, par MAP",widom,10.1103/PhysRevB.96.144429
+A003,"Liu, Ivanovski y Petrovic, 2017",KF,"Widom, par KF",widom,10.1103/PhysRevB.96.144429
+A004,"Bingjie Liu et al., 2017",MAP,"Widom, par MAP",widom,10.1038/s41598-017-06671-5
+A004,"Bingjie Liu et al., 2017",KF,"Widom, par KF",widom,10.1038/s41598-017-06671-5
+A005,"Liu, Abeykoon y Petrovic, 2020",MAP,"Widom, par MAP",widom,10.1103/PhysRevResearch.2.013013
+A006,"Li et al., 2020",MAP,"Widom, par MAP (ec. 7)",widom,10.1038/s41598-020-72203-3
+A006,"Li et al., 2020",KF,"Widom, par KF (ec. 7)",widom,10.1038/s41598-020-72203-3
+A009,"Liu y Petrovic, 2018",MAP,"Widom, par MAP",widom,10.1103/PhysRevB.97.014420
+A009,"Liu y Petrovic, 2018",KF,"Widom, par KF",widom,10.1103/PhysRevB.97.014420
+A010,"Liu et al., 2019",MAP,"Widom, par MAP",widom,10.1038/s41598-019-50000-x
+A010,"Liu et al., 2019",KF,"Widom, par KF",widom,10.1038/s41598-019-50000-x
+A018,"Liu et al., 2016 (CrSiTe3)",reported-final (=MAP),"Widom, par MAP",widom,10.1038/srep33873
+A019,"Wang et al., 2025",KFP,"Widom, par KFP (ec. 6)",widom,10.1063/5.0272657
+A019,"Wang et al., 2025",iMAP,"Widom, par iMAP (ec. 6)",widom,10.1063/5.0272657
+A019,"Wang et al., 2025",MEC,"derivado con ecs. (6), (13), (14)",conjunta_mec,10.1063/5.0272657
+A012-013,"Mondal et al., 2021",MAP-ab,"Widom, Tabla I (par MAP)",widom,10.1103/PhysRevB.104.094405
+A012-013,"Mondal et al., 2021",KF-ab,"Widom, Tabla I (par KF)",widom,10.1103/PhysRevB.104.094405
+A012-013,"Mondal et al., 2021",MAP-c,"Widom, Tabla I; γ canónica de texto/Fig. 8(a)",widom,10.1103/PhysRevB.104.094405
+A012-013,"Mondal et al., 2021",KF-c,"Widom, Tabla I; γ canónica de Fig. 8(b)/Tabla I",widom,10.1103/PhysRevB.104.094405
+A015,"Algaidi et al., 2024",MAP,"Widom, ec. (6)",widom,10.1063/5.0183071
+A015,"Algaidi et al., 2024",KF,"Widom, ec. (6)",widom,10.1063/5.0183071

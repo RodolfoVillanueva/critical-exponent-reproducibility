@@ -1,0 +1,38 @@
+{
+  "widom_entradas_v0.2.csv": {
+    "ruta": "manuscript/proposals/revision_cientifica_v0.11/candidate_es_v0.11/adjuntos/widom_entradas_12_unidades_consolidadas_v0.2.csv",
+    "sha256": "f8f341404c630bc6d29ee63485090082ed7aa9b9559e16214817c7015b5603c5"
+  },
+  "c2_primary_audit_recount_v0.2.csv": {
+    "ruta": "manuscript/proposals/revision_cientifica_v0.11/candidate_es_v0.11/adjuntos/c2_primary_audit_recount_v0.2.csv",
+    "sha256": "1362d9ad26a2f6ab4167b78cb452700474ed7ff523efc4bb4bcaf56e5254c142"
+  },
+  "correspondencia_semantica_v0.11.csv": {
+    "ruta": "manuscript/proposals/revision_cientifica_v0.11/candidate_es_v0.11/adjuntos/correspondencia_semantica_v0.11.csv",
+    "sha256": "295f1017b8c1916db4c0105608660b582f14f38067887682da775985778bb30b"
+  },
+  "isotermas_fig1.csv": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/isotermas_fig1.csv",
+    "sha256": "2a49b796978ac95f14369ebf51d5ce7b2f56a9d1f1a69abd31ef910d750ad254"
+  },
+  "tabla1_4bloques_cotejo.csv": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/tabla1_4bloques_cotejo.csv",
+    "sha256": "607dd822a784658dbec7fc5621d15559b4aba37bc50fdb493c65aa7b9cf31adf"
+  },
+  "widom_barras_4bloques.csv": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/widom_barras_4bloques.csv",
+    "sha256": "11994a466931bc0d1f1b7b580e2d69e9371051bf73e33d282d04a10d27c6fb96"
+  },
+  "rho_euin2p2.json": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/rho_euin2p2.json",
+    "sha256": "b11506bf45d39dad98e388162b4483c3bd8eb038b19518bba1a7093a0b484018"
+  },
+  "cota_secante_demag.json": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/cota_secante_demag.json",
+    "sha256": "de4e85c0ac30cabd91577aceda7ee2bb336def85f3a0d787fb80287cfa0c6276"
+  },
+  "cond03_1_sintetico.csv": {
+    "ruta": "manuscript/lectura_exponentes_euin2p2/datos/cond03_1_sintetico.csv",
+    "sha256": "442b6bbf3f48bc4aa121cf012630c812044fa94b5d66d43f40d810bec37d1d94"
+  }
+}

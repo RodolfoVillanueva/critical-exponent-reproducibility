@@ -1,0 +1,13 @@
+row,route_censal,beta_printed,sigma_beta,gamma_printed,sigma_gamma,pages_A1
+M001,KF,0.240 (KF); 0.242 (MAP),0.006,1.000 (KF); 0.985 (MAP),0.005,p.1 (abstract); p.3; Tabla I p.5
+M002,KF,0.200(3) (KF); 0.196(3) (MAP),0.003,1.28(3) (KF); 1.32(5) (MAP),0.03,p.1 (abstract); Tabla I p.4
+M003,KF,0.372(4) (KF); 0.374(1) (MAP),0.004,1.265(15) (KF); 1.273(8) (MAP),0.015,p.1 (abstract); Tabla II p.8
+M004,KFP,0.322±0.004 (KFP); 0.327±0.003 (MAP),0.004,1.063±0.008 (KFP); 1.079±0.005 (MAP),0.008,p.3 (texto); Tabla 1 p.5
+M005,MAP,0.244(5),0.005,1.028(12),0.012,p.1 (abstract del PDF arXiv:1903.05477v3)
+M006,abstract,0.3457±0.001 (abstract),0.001,1.40617±0.003 (abstract),0.003,p.1 (abstract); Tabla 1 p.7 (difiere - ver A-1 §4)
+M009,KF,0.260(4) (KF); 0.284(3) (MAP),0.004,1.136(6) (KF); 1.146(11) (MAP),0.006,p.1 (abstract); Tabla I p.5
+M010,KF/MAP,0.41(2) (KF); 0.45(2) (MAP),0.02,0.87(8) (KF); 0.90(8) (MAP),0.08,p.5 (texto); Tabla 1 p.6
+M017,KF,0.162(3) (KF); 0.169 (MAP sin barra),0.003,1.371(9) (KF); 1.489 (MAP sin barra),0.009,p.6 (texto); p.7 (resumen)
+M018,MAP,0.170 ± 0.008,0.008,1.532 ± 0.001,0.001,p.1 (abstract); p.3 (texto); Tabla 1 p.6; p.7 (conclusion)
+M019,iMAP,0.294(8) (iMAP); 0.295(7) (KFP); 0.30(1) (MEC),0.008,0.947(9) (iMAP); 0.904(6) (KFP); 1.17(7) (MEC),0.009,p.2; p.5; Tabla I p.7 (KFP/MEC en texto p.4/p.6 - nota R-3)
+M015,KF,0.350(1),0.001,1.385(5),0.005,011124-1 (abstract); 011124-5 (texto KF); 011124-6 (Tabla I)

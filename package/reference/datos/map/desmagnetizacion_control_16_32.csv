@@ -1,0 +1,9 @@
+orientacion,ventana_T,N,ventana_H,Tc,beta,gamma,n_below,n_above,r2_map_mediana,r2_ms,r2_chi,residual_fp,converged,admisible,motivos
+H||c,16-32,0.0,20-40,24.0,0.31237752654518197,0.9272365132942093,4,3,0.9961854705575837,0.9999388296946421,0.9998814169460524,5.875699926605193e-11,True,True,[]
+H||c,16-32,0.0,30-40,24.0,0.3136453920856013,1.0275990515365527,4,3,0.9993592194576014,0.9997902830382537,0.9997488175674998,2.6920299323052177e-11,True,True,[]
+H||c,16-32,0.3333333333333333,20-40,24.0,0.3104101897459541,0.9891836580903944,4,3,0.996791802457241,0.9999897894367277,0.9998663328267755,6.986858869240109e-10,True,True,[]
+H||c,16-32,0.3333333333333333,30-40,24.0,0.3099527121577336,1.078074514816412,4,3,0.9991600442165086,0.9998571663945325,0.999781955294373,7.160857773413909e-08,True,True,[]
+H||ab,16-32,0.0,20-40,24.0,0.2618311118938168,1.231405998650085,4,3,0.9992211760190228,0.9997581134124508,0.9994499771185812,5.8542082292945e-10,True,True,[]
+H||ab,16-32,0.0,30-40,24.0,nan,nan,0,0,nan,nan,nan,,False,False,"['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']"
+H||ab,16-32,0.3333333333333333,20-40,24.0,nan,nan,0,0,nan,nan,nan,,False,False,"['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']"
+H||ab,16-32,0.3333333333333333,30-40,24.0,nan,nan,0,0,nan,nan,nan,,False,False,"['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']"

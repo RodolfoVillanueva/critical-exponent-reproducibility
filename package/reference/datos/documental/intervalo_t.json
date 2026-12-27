@@ -1,0 +1,45 @@
+{
+  "n_filas": 12,
+  "v1": {
+    "row": "M010",
+    "valor_exacto": "2601/2500",
+    "valor_decimal": 1.0404,
+    "coincide_esperado": true
+  },
+  "v2": {
+    "row": "M003",
+    "valor_exacto": "68121/2500",
+    "valor_decimal": 27.2484,
+    "coincide_esperado": true
+  },
+  "lectura1_intervalo": {
+    "inferior": "2601/2500",
+    "superior": "68121/2500",
+    "inferior_abierto": false,
+    "superior_abierto": true
+  },
+  "lectura2_intervalo": {
+    "inferior": "624477159390681/156250000000000",
+    "superior": "16355251278297801/156250000000000",
+    "inferior_abierto": false,
+    "superior_abierto": true
+  },
+  "interseccion": {
+    "inferior": "624477159390681/156250000000000",
+    "superior": "68121/2500"
+  },
+  "T_convencional": "5991/1000",
+  "T_en_lectura1": true,
+  "T_en_lectura2": true,
+  "T_en_interseccion": true,
+  "conteos_extremos": {
+    "en_v1_lectura1": 11,
+    "en_v2_lectura1": 10,
+    "bajo_v1": 12,
+    "sobre_v2": 10,
+    "en_v1_f2_lectura2": 11,
+    "en_v2_f2_lectura2": 10,
+    "bajo_v1_f2_lectura2": 12,
+    "sobre_v2_f2_lectura2": 10
+  }
+}

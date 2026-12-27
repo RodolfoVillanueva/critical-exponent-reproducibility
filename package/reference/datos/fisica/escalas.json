@@ -1,0 +1,85 @@
+{
+  "constantes": {
+    "N_A": 6.02214076e+23,
+    "mu_B_J_T": 9.2740100657e-24,
+    "k_B_J_K": 1.380649e-23,
+    "mu_B_K_T": 0.67171381472,
+    "A_Eu": 151.964,
+    "A_In": 114.818,
+    "A_P": 30.973761998
+  },
+  "masa_molar_g_mol": 443.547523996,
+  "momento_ideal_emu_g": 88.14066972012706,
+  "N_A_mu_B_emu_mol": 5584.9394025302245,
+  "maximo_global": {
+    "linea": 5,
+    "orientacion": "H||c",
+    "T_K": 2.00637,
+    "H_T": 4.99606,
+    "M": 83.0086,
+    "H_Oe": 49960.6
+  },
+  "maximo_global_frac": 0.9417741011451023,
+  "escala_zeeman": {
+    "B_T": 4.99606,
+    "siete_muB_kB_K_por_T": 4.70199670304,
+    "escala_K": 23.49145764819002
+  },
+  "escalas_zeeman_2_3_4T": {
+    "siete_muB_kB_K_por_T": 4.70199670304,
+    "fuentes": {
+      "mu_B_kB_K_T": "CODATA 2022, tabla NIST ascii: Bohr magneton in K/T = 0.67171381472",
+      "k_B_J_K": "CODATA 2022, Boltzmann constant = 1.380649e-23 J/K",
+      "supuesto": "espín libre Eu²⁺, g≈2, J=7/2 (7 μ_B por fórmula)",
+      "campo_aplicado_como_aproximacion": true
+    },
+    "conversion_unidades": "E/k_B [K] = 7 * (mu_B/k_B) [K/T] * B [T]; 1 T = 1e4 Oe (CGS); B = campo aplicado (no H_int)",
+    "por_B_T": {
+      "2T": {
+        "B_T": 2.0,
+        "siete_muB_kB_K_por_T": 4.70199670304,
+        "escala_K": 9.40399340608
+      },
+      "3T": {
+        "B_T": 3.0,
+        "siete_muB_kB_K_por_T": 4.70199670304,
+        "escala_K": 14.10599010912
+      },
+      "4T": {
+        "B_T": 4.0,
+        "siete_muB_kB_K_por_T": 4.70199670304,
+        "escala_K": 18.80798681216
+      }
+    }
+  },
+  "extremos_ventana": {
+    "20-40": {
+      "n_isotermas": 14,
+      "n_r2_bajo_0995": 6,
+      "M_frac_min": 0.3098276889285319,
+      "M_frac_max": 0.8786607844700225,
+      "r2_min": 0.9418759852020141,
+      "r2_max": 0.9999258546997554,
+      "r2_mediana": 0.9961468587978859
+    },
+    "30-40": {
+      "n_isotermas": 14,
+      "n_r2_bajo_0995": 2,
+      "M_frac_min": 0.4091532332861881,
+      "M_frac_max": 0.8786607844700225,
+      "r2_min": 0.9934234237175503,
+      "r2_max": 0.9998223815372874,
+      "r2_mediana": 0.9993390416922705
+    }
+  },
+  "focal_map": {
+    "20-40": {
+      "beta": 0.2903890288723297,
+      "gamma": 0.8644442330690809
+    },
+    "30-40": {
+      "beta": 0.2932985919735036,
+      "gamma": 0.953072081811467
+    }
+  }
+}

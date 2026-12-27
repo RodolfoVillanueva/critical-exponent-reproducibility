@@ -1,0 +1,5 @@
+procedencia,convencion,conjunto,estado_CrVI6,n_rutas,rutas_C,rutas_R,rutas_X,n_estudios,estudios_C,estudios_R,estudios_X
+primaria,principal,censo,X,25,17,2,6,12,7,1,4
+primaria,principal,widom_explicito,R,24,17,2,5,12,7,2,3
+primaria,independiente,censo,X,25,17,2,6,12,7,1,4
+primaria,independiente,widom_explicito,R,24,17,2,5,12,7,2,3

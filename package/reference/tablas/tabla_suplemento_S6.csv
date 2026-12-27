@@ -1,0 +1,6 @@
+Description,Context,Value
+"Δγ (adaptive, 7/7 vs. 7/7)","23.75 K, adaptive series",0.2164120530316983
+"Δγ (multi-init, 7/7 vs. 7/6)","23.75 K, multi-init series",0.05700368895108687
+"Δγ (fixed support, 7/6 vs. 7/6)","23.75 K, fixed support",0.07143764522503093
+"Δγ (adaptive, 8/6)","24.25 K, sign change",-0.04622061552833434
+"Δγ (fixed support, 7/6)","24.25 K, fixed support",0.10409853290270421

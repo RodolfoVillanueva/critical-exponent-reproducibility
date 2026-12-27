@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.1",
+  "description": "Explicit registry of known, real cross-platform discrepancies in exploratory or non-propagating outputs that do not affect any published figure, table, or summary. Entries are NOT tolerances: matching differences remain classified as 'discrepancia_real' with attribute 'documentada: true'. Used ONLY in 'numeric' mode (never in 'strict' mode). Rows are matched strictly by row_key (never by line position), and exact value match on both reference_windows and a documented observed platform value is required for every column; any other value, unlisted column, or unlisted row/file produces FAIL.",
+  "entries": [
+    {
+      "id": "KPD-MAP-BARRIDO-01",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 426,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "21.25"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "nan",
+          "actual_linux": "0.21878711807890297"
+        },
+        "gamma": {
+          "reference_windows": "nan",
+          "actual_linux": "1.50776978205193"
+        },
+        "n_below": {
+          "reference_windows": "0",
+          "actual_linux": "6"
+        },
+        "n_above": {
+          "reference_windows": "0",
+          "actual_linux": "8"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9992396134780925"
+        },
+        "r2_ms": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9987444978586434"
+        },
+        "r2_chi": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9906699618901905"
+        },
+        "residual_fp": {
+          "reference_windows": "",
+          "actual_linux": "2.1141105066568855e-07"
+        },
+        "converged": {
+          "reference_windows": "False",
+          "actual_linux": "True"
+        },
+        "admisible": {
+          "reference_windows": "False",
+          "actual_linux": "True"
+        },
+        "motivos": {
+          "reference_windows": "['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']",
+          "actual_linux": "[]"
+        }
+      },
+      "cause": "In reproduccion/_map.py:322-329, when fixed-Tc MAP fails to converge from the default guess, it calls fit_map_iterativo(..., tc_mode='libre') and prepends (libre_init['beta'], libre_init['gamma']) to the root-finder guesses checking only libre_init.get('converged'), without checking libre_admisible. For (H||ab, 10-38, N=0.2, 20-40), datos/map/libre_kf.csv row 21 is non-admissible on both platforms (libre_admisible=False, kf_admisible=False), but converges on Linux glibc to a spurious root (beta=0.0423, Tc=14.29) while not converging on Windows UCRT, causing the root-finder continuation to bifurcate at Tc=21.25 K.",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (CSV write), reproduccion/verificar.py:309 (row-count check len(br)==728, unchanged), and resumen metadata. It is NOT read by reproduccion/_figuras.py, reproduccion/figuras_tablas.py, or any published table (Table S20 / SUPPLEMENT.md §S10 uses H||c at Tc=24 K from datos/map/desmagnetizacion.csv, which has 0 discrepancies)."
+    },
+    {
+      "id": "KPD-MAP-BARRIDO-02",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 427,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "21.5"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "0.18326721626703887",
+          "actual_linux": "0.2455635882979956"
+        },
+        "gamma": {
+          "reference_windows": "1.1669193482745768",
+          "actual_linux": "1.6580032300553582"
+        },
+        "n_above": {
+          "reference_windows": "7",
+          "actual_linux": "8"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "0.9985272784929955",
+          "actual_linux": "0.9995048649675901"
+        },
+        "r2_ms": {
+          "reference_windows": "0.9961934853537435",
+          "actual_linux": "0.9996107214950042"
+        },
+        "r2_chi": {
+          "reference_windows": "0.9969249702973809",
+          "actual_linux": "0.9901194988274994"
+        }
+      },
+      "cause": "Same root cause as KPD-MAP-BARRIDO-01 (reproduccion/_map.py:322-329 using non-admissible libre_init from datos/map/libre_kf.csv row 21 for H||ab, 10-38, N=0.2, 20-40): at Tc=21.5 K both platforms find admissible fixed points on different branches (n_above=8 on Linux vs 7 on Windows).",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (write), reproduccion/verificar.py:309 (row count 728), and resumen; not read by _figuras.py, figuras_tablas.py, or any published table."
+    },
+    {
+      "id": "KPD-MAP-BARRIDO-03",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 428,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "21.75"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "0.19756427148079778",
+          "actual_linux": "0.27167886515254047"
+        },
+        "gamma": {
+          "reference_windows": "1.2249770375702014",
+          "actual_linux": "1.7988685421749178"
+        },
+        "n_above": {
+          "reference_windows": "7",
+          "actual_linux": "8"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "0.9988421273718288",
+          "actual_linux": "0.9996148746965458"
+        },
+        "r2_ms": {
+          "reference_windows": "0.9975708166450684",
+          "actual_linux": "0.9999039193023752"
+        },
+        "r2_chi": {
+          "reference_windows": "0.9960529466954727",
+          "actual_linux": "0.9912668797336219"
+        }
+      },
+      "cause": "Same root cause as KPD-MAP-BARRIDO-01 (reproduccion/_map.py:322-329 using non-admissible libre_init from datos/map/libre_kf.csv row 21 for H||ab, 10-38, N=0.2, 20-40): at Tc=21.75 K both platforms find admissible fixed points on different branches (n_above=8 on Linux vs 7 on Windows).",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (write), reproduccion/verificar.py:309 (row count 728), and resumen; not read by _figuras.py, figuras_tablas.py, or any published table."
+    },
+    {
+      "id": "KPD-MAP-BARRIDO-04",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 434,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "23.25"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "nan",
+          "actual_linux": "0.2562091218507781"
+        },
+        "gamma": {
+          "reference_windows": "nan",
+          "actual_linux": "1.3859558947225634"
+        },
+        "n_below": {
+          "reference_windows": "0",
+          "actual_linux": "7"
+        },
+        "n_above": {
+          "reference_windows": "0",
+          "actual_linux": "7"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9991224058458761"
+        },
+        "r2_ms": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9995532917335304"
+        },
+        "r2_chi": {
+          "reference_windows": "nan",
+          "actual_linux": "0.9941679746622418"
+        },
+        "residual_fp": {
+          "reference_windows": "",
+          "actual_linux": "1.873023069975943e-08"
+        },
+        "converged": {
+          "reference_windows": "False",
+          "actual_linux": "True"
+        },
+        "admisible": {
+          "reference_windows": "False",
+          "actual_linux": "True"
+        },
+        "motivos": {
+          "reference_windows": "['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']",
+          "actual_linux": "[]"
+        }
+      },
+      "cause": "Same root cause as KPD-MAP-BARRIDO-01 (reproduccion/_map.py:322-329 using non-admissible libre_init from datos/map/libre_kf.csv row 21 for H||ab, 10-38, N=0.2, 20-40): at Tc=23.25 K Linux converges via the extra libre_init guess while Windows does not converge.",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (write), reproduccion/verificar.py:309 (row count 728), and resumen; not read by _figuras.py, figuras_tablas.py, or any published table."
+    },
+    {
+      "id": "KPD-MAP-BARRIDO-05",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 435,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "23.5"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "0.2218914129361406",
+          "actual_linux": "0.27887798898375615"
+        },
+        "gamma": {
+          "reference_windows": "1.1174532406154478",
+          "actual_linux": "1.47476948105876"
+        },
+        "n_above": {
+          "reference_windows": "6",
+          "actual_linux": "7"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "0.9985225672979869",
+          "actual_linux": "0.9993120751143818"
+        },
+        "r2_ms": {
+          "reference_windows": "0.9979925911837031",
+          "actual_linux": "0.9999139764361006"
+        },
+        "r2_chi": {
+          "reference_windows": "0.9980073128430308",
+          "actual_linux": "0.9940240703210097"
+        }
+      },
+      "cause": "Same root cause as KPD-MAP-BARRIDO-01 (reproduccion/_map.py:322-329 using non-admissible libre_init from datos/map/libre_kf.csv row 21 for H||ab, 10-38, N=0.2, 20-40): at Tc=23.5 K both platforms find admissible fixed points on different branches (n_above=7 on Linux vs 6 on Windows).",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (write), reproduccion/verificar.py:309 (row count 728), and resumen; not read by _figuras.py, figuras_tablas.py, or any published table."
+    },
+    {
+      "id": "KPD-MAP-BARRIDO-06",
+      "file": "datos/map/desmagnetizacion_barrido.csv",
+      "row_index_1based_reference": 436,
+      "row_key": {
+        "orientacion": "H||ab",
+        "ventana_T": "10-38",
+        "N": "0.2",
+        "ventana_H": "20-40",
+        "Tc": "23.75"
+      },
+      "columns": {
+        "beta": {
+          "reference_windows": "0.23579570178005413",
+          "actual_linux": "0.2993757573921646"
+        },
+        "gamma": {
+          "reference_windows": "1.1554636075355114",
+          "actual_linux": "1.548599501535638"
+        },
+        "n_above": {
+          "reference_windows": "6",
+          "actual_linux": "7"
+        },
+        "r2_map_mediana": {
+          "reference_windows": "0.9986624427779478",
+          "actual_linux": "0.9994809261471889"
+        },
+        "r2_ms": {
+          "reference_windows": "0.998870896542479",
+          "actual_linux": "0.9999104513589682"
+        },
+        "r2_chi": {
+          "reference_windows": "0.9975493420522523",
+          "actual_linux": "0.9948784268073511"
+        }
+      },
+      "cause": "Same root cause as KPD-MAP-BARRIDO-01 (reproduccion/_map.py:322-329 using non-admissible libre_init from datos/map/libre_kf.csv row 21 for H||ab, 10-38, N=0.2, 20-40): at Tc=23.75 K both platforms find admissible fixed points on different branches (n_above=7 on Linux vs 6 on Windows).",
+      "no_published_impact_evidence": "Verified by coordinator: datos/map/desmagnetizacion_barrido.csv is consumed ONLY by reproduccion/ejecutar.py:382 (write), reproduccion/verificar.py:309 (row count 728), and resumen; not read by _figuras.py, figuras_tablas.py, or any published table."
+    },
+    {
+      "id": "KPD-V3-ADM-01",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 3,
+      "row_key": {
+        "escenario": "S0",
+        "verdad": "V-A",
+        "grilla": "G-exp",
+        "variante": "",
+        "Tc": "20.25",
+        "ventana": "20-40"
+      },
+      "platforms_observed": ["windows_cloud"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=3)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.128295856731692",
+          "actual_values": {
+            "windows_cloud": "0.09807449590320913"
+          }
+        },
+        "gamma": {
+          "reference_windows": "1.7747336716078232",
+          "actual_values": {
+            "windows_cloud": "1.8172707319334347"
+          }
+        },
+        "n_below": {
+          "reference_windows": "6",
+          "actual_values": {
+            "windows_cloud": "5"
+          }
+        },
+        "converged": {
+          "reference_windows": "True",
+          "actual_values": {
+            "windows_cloud": "False"
+          }
+        },
+        "motivos": {
+          "reference_windows": "['r2_map_mediana_bajo', 'r2_ms_bajo']",
+          "actual_values": {
+            "windows_cloud": "['no_convergio', 'r2_map_mediana_bajo']"
+          }
+        }
+      },
+      "cause": "Marginal convergence sensitivity (state b_convergida_no_admisible on reference/Linux/macOS vs a_ausencia_de_convergencia on Windows cloud). Remains non-admissible (admisible=False) on all four platforms; refitting from Windows cloud recovers the common non-admissible state-b root (fails r2_map_mediana by -0.005 and r2_ms by -0.015).",
+      "no_published_impact_evidence": "Non-admissible on all platforms; does not enter pairs, K_s, K_global, Table S19, or Fig. S2 (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-02",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 99,
+      "row_key": {
+        "escenario": "S0",
+        "verdad": "V-B",
+        "grilla": "G-exp",
+        "variante": "",
+        "Tc": "20.0",
+        "ventana": "20-40"
+      },
+      "platforms_observed": ["windows_cloud"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=99)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.16625599308891928",
+          "actual_values": {
+            "windows_cloud": "0.23368043933628807"
+          }
+        },
+        "gamma": {
+          "reference_windows": "2.854924401425589",
+          "actual_values": {
+            "windows_cloud": "4.1800155767407645"
+          }
+        },
+        "n_above": {
+          "reference_windows": "8",
+          "actual_values": {
+            "windows_cloud": "9"
+          }
+        },
+        "converged": {
+          "reference_windows": "False",
+          "actual_values": {
+            "windows_cloud": "True"
+          }
+        },
+        "admisible": {
+          "reference_windows": "False",
+          "actual_values": {
+            "windows_cloud": "True"
+          }
+        },
+        "motivos": {
+          "reference_windows": "['no_convergio', 'r2_map_mediana_bajo', 'r2_chi_bajo']",
+          "actual_values": {
+            "windows_cloud": "[]"
+          }
+        }
+      },
+      "cause": "Severely ill-conditioned admissible fixed point (cond(J) ~ 3.1e5, residual_fp = 8.68e-5 vs TOL_FP = 1e-4) reached on Windows cloud (state c_admisible) while reference/Linux/macOS do not converge (state a).",
+      "no_published_impact_evidence": "Companion 30-40 kOe row (row 100) is non-admissible on all four platforms, so Tc=20.0 K never enters pairs, K_s, K_global, Table S19, or Fig. S2 (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-03",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 108,
+      "row_key": {
+        "escenario": "S0",
+        "verdad": "V-B",
+        "grilla": "G-exp",
+        "variante": "",
+        "Tc": "21.0",
+        "ventana": "30-40"
+      },
+      "platforms_observed": ["linux", "macos", "windows_cloud"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=108)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.2280917012720864",
+          "actual_values": {
+            "linux": "0.2280916730366869",
+            "macos": "0.22809168274201327",
+            "windows_cloud": "0.2280915987658975"
+          }
+        },
+        "gamma": {
+          "reference_windows": "1.8073198286627294",
+          "actual_values": {
+            "linux": "1.8073182045380396",
+            "macos": "1.8073187627920302",
+            "windows_cloud": "1.8073139326203354"
+          }
+        }
+      },
+      "cause": "Non-converged stopping-point jitter (< 6e-6 in gamma) across all four platforms (state a_ausencia_de_convergencia, admisible=False on all platforms).",
+      "no_published_impact_evidence": "Non-admissible on all platforms; does not enter pairs, K_s, K_global, Table S19, or Fig. S2 (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-04",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 297,
+      "row_key": {
+        "escenario": "S0",
+        "verdad": "V-A",
+        "grilla": "G-unif",
+        "variante": "",
+        "Tc": "20.25",
+        "ventana": "20-40"
+      },
+      "platforms_observed": ["linux", "macos"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=297)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.12847578497863565",
+          "actual_values": {
+            "linux": "0.09841048345261308",
+            "macos": "0.09841048345261316"
+          }
+        },
+        "gamma": {
+          "reference_windows": "1.7793811590502935",
+          "actual_values": {
+            "linux": "1.8135467634792317",
+            "macos": "1.813546763479231"
+          }
+        },
+        "n_below": {
+          "reference_windows": "6",
+          "actual_values": {
+            "linux": "5",
+            "macos": "5"
+          }
+        },
+        "converged": {
+          "reference_windows": "True",
+          "actual_values": {
+            "linux": "False",
+            "macos": "False"
+          }
+        },
+        "motivos": {
+          "reference_windows": "['r2_map_mediana_bajo', 'r2_ms_bajo']",
+          "actual_values": {
+            "linux": "['no_convergio', 'r2_map_mediana_bajo']",
+            "macos": "['no_convergio', 'r2_map_mediana_bajo']"
+          }
+        }
+      },
+      "cause": "Marginal convergence sensitivity (state b_convergida_no_admisible on reference/Windows cloud vs a_ausencia_de_convergencia on Linux/macOS). Remains non-admissible (admisible=False) on all four platforms; refitting from Linux/macOS recovers the common state-b root.",
+      "no_published_impact_evidence": "Non-admissible on all platforms; does not enter pairs, K_s, K_global, Table S19, or Fig. S2 (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-05",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 1975,
+      "row_key": {
+        "escenario": "S2a",
+        "verdad": "V-C",
+        "grilla": "G-exp",
+        "variante": "kappa_0.05",
+        "Tc": "21.75",
+        "ventana": "20-40"
+      },
+      "platforms_observed": ["linux", "macos", "windows_cloud"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=1975)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.2402628300415083",
+          "actual_values": {
+            "linux": "0.24016474592627612",
+            "macos": "0.24039164344442016",
+            "windows_cloud": "0.241166411837314"
+          }
+        },
+        "gamma": {
+          "reference_windows": "1.4573808361462444",
+          "actual_values": {
+            "linux": "1.4602801125158458",
+            "macos": "1.453625784234407",
+            "windows_cloud": "1.4322186622891384"
+          }
+        }
+      },
+      "cause": "Non-converged stopping-point spread (up to 2.8e-2 in gamma) across all four platforms (state a_ausencia_de_convergencia, admisible=False on all platforms). Refitting from any platform's stopping point converges to an admissible root (beta=0.244219, gamma=1.469169), documented separately in the initialization robustness counterfactual (SUPPLEMENT Sec. S25.1).",
+      "no_published_impact_evidence": "Non-admissible on all four platforms under the official single-start solver; does not alter any cross-platform published output (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-06",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 1993,
+      "row_key": {
+        "escenario": "S2a",
+        "verdad": "V-C",
+        "grilla": "G-exp",
+        "variante": "kappa_0.05",
+        "Tc": "24.0",
+        "ventana": "20-40"
+      },
+      "platforms_observed": ["linux", "macos", "windows_cloud"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=1993)",
+      "columns": {
+        "beta": {
+          "reference_windows": "0.27365984500617635",
+          "actual_values": {
+            "linux": "0.27365984629241097",
+            "macos": "0.27365984680383076",
+            "windows_cloud": "0.2736598466145181"
+          }
+        },
+        "gamma": {
+          "reference_windows": "0.37084562917309505",
+          "actual_values": {
+            "linux": "0.3708448469299499",
+            "macos": "0.37084453590604205",
+            "windows_cloud": "0.37084465103779507"
+          }
+        }
+      },
+      "cause": "Rounding-level stopping-point difference (~1.1e-6 in gamma on macOS) on the same non-admissible fixed point (state b_convergida_no_admisible on all four platforms; fails r2_map_mediana by -0.031).",
+      "no_published_impact_evidence": "Non-admissible on all platforms; also blocks row 1994 from entering pairs (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    },
+    {
+      "id": "KPD-V3-ADM-07",
+      "file": "datos/v3/admisibilidad.csv",
+      "row_index_1based_reference": 1994,
+      "row_key": {
+        "escenario": "S2a",
+        "verdad": "V-C",
+        "grilla": "G-exp",
+        "variante": "kappa_0.05",
+        "Tc": "24.0",
+        "ventana": "30-40"
+      },
+      "platforms_observed": ["macos", "linux"],
+      "diagnostic_ref": "docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md; docs/crossplatform/diag_admisibilidad/matriz_transiciones.csv (row_1based=1994)",
+      "columns": {
+        "beta": {
+          "reference_windows": "nan",
+          "actual_values": {
+            "macos": "0.27104897175227616", "linux": "0.27104897210903545"}
+        },
+        "gamma": {
+          "reference_windows": "nan",
+          "actual_values": {
+            "macos": "0.42624145392299817", "linux": "0.4262411656385283"}
+        },
+        "n_below": {
+          "reference_windows": "0",
+          "actual_values": {
+            "macos": "7", "linux": "7"}
+        },
+        "n_above": {
+          "reference_windows": "0",
+          "actual_values": {
+            "macos": "3", "linux": "3"}
+        },
+        "converged": {
+          "reference_windows": "False",
+          "actual_values": {
+            "macos": "True", "linux": "True"}
+        },
+        "admisible": {
+          "reference_windows": "False",
+          "actual_values": {
+            "macos": "True", "linux": "True"}
+        },
+        "motivos": {
+          "reference_windows": "['no_convergio', 'parametros_no_finitos', 'beta_no_positivo', 'gamma_no_positivo', 'Tc_fuera_de_ventana', 'n_below_menor_3', 'n_above_menor_3', 'r2_map_mediana_bajo', 'r2_ms_bajo', 'r2_chi_bajo']",
+          "actual_values": {
+            "macos": "[]", "linux": "[]"}
+        }
+      },
+      "cause": "Sole finite/NaN transition across all 2254 rows: macOS converges to a boundary-tolerance admissible root (residual_fp = 3.93e-5 vs TOL_FP = 1e-4, state c_admisible) while reference/Linux/Windows cloud fail to converge with NaN (state a).",
+      "no_published_impact_evidence": "Companion 20-40 kOe row (row 1993) is non-admissible on all four platforms, so Tc=24.0 K never enters pairs, K_s, K_global, Table S19, or Fig. S2 (docs/crossplatform/diag_admisibilidad/INFORME_CONSOLIDADO.md §3)."
+    }
+  ]
+}

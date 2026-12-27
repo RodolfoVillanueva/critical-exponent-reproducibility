@@ -1,0 +1,482 @@
+{
+  "schema_version": "2.3",
+  "description": "Declarative cross-platform numerical equivalence tolerances by family. Criterion: |actual - ref| <= atol + rtol * |ref|. Windows v0.21 reference remains byte-for-byte in strict mode. No wildcard column_pattern='*' is permitted on files containing scientific quantities.",
+  "criterion": "|actual - ref| <= atol + rtol * |ref|",
+  "integers_require_exacta_unless_explicit": true,
+  "classes": [
+    "identidad_binaria",
+    "igualdad_normalizada",
+    "equivalencia_numerica",
+    "discrepancia_real"
+  ],
+  "administrative_classes": [
+    "eliminado_administrativo",
+    "ruta_reubicada",
+    "agregado_calculo_densidad"
+  ],
+  "families": {
+    "exacta": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "justificacion": "Exact integers, counts, flags, labels, seeds, fixed grid coordinates (T_K, H_Oe, H_int_Oe, Tc_fijo, N, N_demag), raw experimental magnetizations (M_exp/M_observada on experimental rows), fixed literal starting points, and non-diagnostic hashes. Any deviation is discrepancia_real. margenes_observados=0 (exacta)."
+    },
+    "diagnostico_nfev": {
+      "atol": 30.0,
+      "rtol": 0.0,
+      "allow_integer_tolerance": true,
+      "justificacion": "Integer function-evaluation count (nfev) reported by scipy.optimize.least_squares/minimize when stopping criteria cross ftol/gtol a few iterations earlier or later on the same minimum. Not a scientific quantity; convergence flags remain governed by exacta. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "diagnostico_status_convergido": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "converged_status",
+      "allowed_values": [1, 2, 3, 4],
+      "require_converged": true,
+      "justificacion": "Integer termination code (status) of scipy.optimize.least_squares in aplicado/{ajustes_por_inicio,reajuste_arranques}.csv. Allowed to differ ONLY when both actual and reference rows have converged=True, estado=ok, and status in {1,2,3,4} (all successful convergence triggers: gtol/ftol/xtol). Any non-converged status (<=0) or mismatch in converged/estado is discrepancia_real. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "diagnostico_hash_innovaciones": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "diagnostic_hash",
+      "allow_mismatch": true,
+      "justificacion": "SHA-256 digest of raw float64 normal innovations drawn by numpy.random.Generator(PCG64).normal(). In the rare Ziggurat tail (|z| > 3.654), libm log/exp can differ by 1 ULP between Windows UCRT and Linux glibc, flipping the digest in 2 of 128 P1 replicas while estimated exponents agree to ~1e-11. Allowed only for hash_innovaciones in pareados/* when all scientific columns in the same row are within tolerance. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "hash_embebido_de_salida": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "embedded_output_hash",
+      "justificacion": "SHA-256 digest of another output file produced in the same run (datos/aplicado/resumen.json: sha256_salidas.<file>, sha256_V5.<file>; and their mirror under datos/resumen_ejecucion.json: resumen.APLICADO.{sha256_salidas,sha256_V5}.<file>). Accepted as equivalencia_numerica ONLY when (a) the sibling output file is resolved from the key and its actual SHA-256 recomputed from the bytes produced in the same run matches the embedded digest exactly, AND (b) the sibling file itself is NOT an undocumented discrepancia_real (if the sibling is a documented discrepancia_real, the hash key inherits discrepancia_real with documentada=true). Unresolved sibling, missing file, or digest mismatch is always discrepancia_real. Primary input hashes (sha256_primario, hash_datos, hash_ids, sha_csv) remain exacta. margenes_observados=0 (verificacion_sha256_exacta)."
+    },
+    "desempate_arranques": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "tie_break",
+      "tie_atol": 1.0e-9,
+      "tie_rtol": 1.0e-9,
+      "justificacion": "Conditional multi-start tie-breaking for discrete selection fields (inicio_elegido*, seleccionado, seleccion) in aplicado/{matriz,ajustes_por_inicio,reajuste_arranques,reajuste_omisiones}.csv, aplicado/resumen.json, v6/perfil_tc_candidatos.csv, and v14_comparacion_tc/por_combinacion.json. Permitted ONLY when (a) the selection criterion (rss_train / rss_ajuste / rss) of the tied winners differs within tie_atol=1e-9, tie_rtol=1e-9 (justified by least_squares ftol=1e-10..1e-12), AND (b) all associated solution parameters and metrics (beta, gamma, a, b, Tc, rss, RMSE, sesgo) pass their declared scientific family tolerances. Otherwise classified as discrepancia_real. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "intento_no_seleccionado_o_no_convergido": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "unselected_or_nonconverged",
+      "justificacion": "Conditional family for rows explicitly marked non-admissible in BOTH actual and reference by existing boolean columns (datos/v3/admisibilidad.csv with admisible=False in both; datos/map/libre_kf.csv with libre_admisible=False and kf_admisible=False in both). Such rows are excluded from all published figures, tables, and summaries; no row with admisible=True in either actual or reference can match this family. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "exponentes_y_parametros": {
+      "atol": 1.0e-5,
+      "rtol": 5.0e-6,
+      "justificacion": "Estimated critical exponents (beta, gamma), critical temperature Tc, window shifts (D_beta, D_gamma, E_gamma, D_T, D_exp, D_s), peak-to-peak gamma-shift amplitudes A_pp (functionals of fitted gamma exponents in datos/v3/amplitudes.csv, datos/v3/escenarios.csv, resumen.V3.A_pp_*, and resumen.MAP.A_pp; reclassified by author authorization 2026-12-25), transfer and omission metrics (C, C_*, cambio_*, efecto_reajuste, RMSE, sesgo, R_w), correlation diagnostics (r2), profile coordinates/widths (x, Q_rel, optimo, raiz, W_10), warm-start continuation seeds, and auditable supplement/Table II CSV values. Margin is >=100x below 3-decimal printed precision (1e-3) and >=10x below 4-decimal printed precision (1e-4). margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "residuos_y_predicciones_seleccionadas": {
+      "atol": 1.0e-5,
+      "rtol": 5.0e-6,
+      "justificacion": "Objective values, residuals, and predictions (rss, rss_train_predictor, chi2, residuo, M_pred*, M_AN*, H_interno_predicho_Oe, F, sst, c2, rms_*) of selected experimental and synthetic fits (including non-zero reevaluation RSS on S0 without refitting). Same tight order as exponentes_y_parametros, replacing the previous wide rtol=0.1 family on these scientific outputs. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "reduccion_rss_cancelacion": {
+      "atol": 1.0e-5,
+      "rtol": 5.0e-6,
+      "kind": "operand_scaled",
+      "operand_column": "rss_linea",
+      "operand_rtol": 1.0e-11,
+      "justificacion": "RSS reduction reduccion_rss = rss_linea - rss_cuad (reproduccion/_curvatura.py:165) in fisica/curvatura_{p1_replicas,por_isoterma}.csv, governed by operand-scale cancellation: |actual - ref| <= atol + rtol*|ref| + operand_rtol*|rss_linea_ref|. In curvatura_p1_replicas.csv row 692 (r=31, 30-40, T_K=20.0018), rss_linea=1.4246951674166495e11 (Windows) vs 1.4246951674167273e11 (Linux, rel=5.46e-14) and rss_cuad=1.4246951660607825e11 vs 1.4246951660607745e11 cancel by ~1e9 to give reduccion_rss=135.58670043945312 vs 135.59527587890625 (|d|=8.575e-3 = 6.02e-14 * rss_linea, while c2 agrees to rel=2.9e-9). operand_rtol=1e-11 gives ~166x margin relative to rss_linea while rejecting any real curvature shift. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "redondeo_frontera_md": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "kind": "markdown_boundary_rounding",
+      "max_last_digit_ulps": 1,
+      "datos_only": true,
+      "justificacion": "Declared boundary-rounding and sibling-verified rule strictly restricted to printed tokens in datos/*.md summary files (datos/pareados/resumen.md, datos/v15_diagnostico_termico/tabla_suplementaria.md); NEVER applied to tablas/ (published tables). A differing printed token is accepted ONLY when (a) its unrounded source value is located in the declared sibling CSV/JSON, (b) the unrounded actual and reference values are equivalent under their sibling family, (c) both printed tokens match their rounded unrounded sources, and (d) the printed tokens differ by <=1 unit in the last printed digit OR lie within the sibling family tolerance. If the unrounded source cannot be located, classified as discrepancia_real. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "prefactores_ajuste": {
+      "atol": 1.0e-4,
+      "rtol": 1.0e-5,
+      "justificacion": "Nuisance amplitude prefactors (a = exp(log_a), b = exp(log_b), error_a, error_b) of selected fits outside extreme Tc profile nodes. Because a ~ 1e2..1e5 and log_a is parameterized exponentially, ~1e-8 shifts in (beta, gamma, Tc) propagate to ~1e-6 relative in a and b. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "prefactores_extremos_perfil_tc": {
+      "atol": 5.0e-3,
+      "rtol": 5.0e-2,
+      "justificacion": "Nuisance amplitude prefactors (a, b, a_w, b_w, a0, b0) restricted ONLY to Tc-profile and weighting files (v6/perfil_tc_nodos.csv, v6/perfil_tc_candidatos.csv, v6/ponderaciones.csv, v14_comparacion_tc/por_combinacion.json, v14_comparacion_tc/intentos.csv), where at extreme Tc nodes a reaches ~1e12 and exp(log_a) amplifies small log_a variations up to ~8.2e-3 relative while exponents remain governed by exponentes_y_parametros and RSS by residuos_y_predicciones_seleccionadas. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "optimizador_diagnostico_convergencia": {
+      "atol": 1.0e-1,
+      "rtol": 1.0,
+      "justificacion": "Pure solver stopping-criterion and internal numerical diagnostics ONLY on explicit diagnostic columns (optimality, residual_fp, Jacobian finite-difference max_abs_diff/max_rel_diff, ascending-vs-descending sweep differences diff_gamma/diff_beta/diff_rss, and 24K fixed-vs-node deltas delta_gamma/delta_beta/delta_rss_rel). Never applied to scientific parameters or whole files. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "piso_ruido_maquina": {
+      "atol": 1.0e-12,
+      "rtol": 0.0,
+      "justificacion": "Machine-noise floor for noiseless exact controls (Control S0 RMSE/bias/chi2_red_pred/rss/residuo, P0/P0b exact recovery errors and RSS, generator closure cierre_generador_*/cierre_relativo/cierre_max_*, and synthetic S0/S1 root-found M_exp/M_observada/M_sin_ruido differing by ~1 ULP). Pure absolute tolerance without rtol. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "piso_ruido_curvatura_exacta": {
+      "atol": 1.0e-7,
+      "rtol": 0.0,
+      "justificacion": "Machine-noise floor restricted to P0_generador exact straight-line rows (fuente=P0_generador, linea_exacta=True) in fisica/curvatura_por_isoterma.csv, where y ~ 1e8 and SST ~ 1e15 produce IEEE-754 cancellation floor rss_cuad ~ 3.4e-9 and rms_residual ~ 4.5e-8. P0_emparejado rows (rss_linea ~ 67..9201) use residuos_y_predicciones_seleccionadas. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    },
+    "tablas_impresas": {
+      "atol": 0.0,
+      "rtol": 0.0,
+      "justificacion": "Published and supplemental printed tables (.md, .tex under tablas/). Every printed digit must match exactly; any change in a printed scientific figure is discrepancia_real, except explicitly declared machine-noise-floor bounds (Control S0 footnote in table_S22.md / tabla_s15.md) classified under piso_ruido_maquina. margenes_observados=0 (exacta)."
+    },
+    "por_defecto": {
+      "atol": 0.0,
+      "rtol": 1.0e-12,
+      "justificacion": "Strict default fallback for any floating-point column or JSON key without an explicit rule, ensuring unassigned quantities with larger differences surface as discrepancia_real rather than being hidden. margenes_observados=pendiente_ejecucion (compute_family_margins.py -> docs/crossplatform/margenes_familias.csv)."
+    }
+  },
+  "figures": {
+    "family": "figuras_raster",
+    "max_channel_diff": 5,
+    "max_diff_pixel_fraction": 0.001,
+    "pdf_render_dpi": 150,
+    "justificacion": "Cross-platform Matplotlib Agg/FreeType sub-pixel antialiasing differs by at most 2/255 channel levels on <=0.0061% pixels on Linux and <=0.0238% on macOS. Requiring identical dimensions and color mode, max_channel_diff <= 5/255, and diff_pixel_fraction <= 0.001 (0.1%) accepts antialiasing jitter while rejecting any displaced marker, curve shift, or label change. Applied to PNGs and PyMuPDF-rendered PDF pages at 150 DPI."
+  },
+  "table_noise_floor_patterns": [
+    {
+      "file_pattern": "tablas/table_S22.md",
+      "line_contains": "The exact control S0 recovers the generating solution within solver numerical precision",
+      "family": "piso_ruido_maquina",
+      "bounds": [
+        {"name": "RMSE_S0_bound_1e-14", "scale": 1.0e-14, "atol": 1.0e-12},
+        {"name": "bias_S0_bound_1e-14", "scale": 1.0e-14, "atol": 1.0e-12},
+        {"name": "chi2_S0_bound_1e-24", "scale": 1.0e-24, "atol": 1.0e-22}
+      ],
+      "justificacion": "Legacy v0.21 only. In v1.0 the S22 footnote is fixed and strict limits are checked on unrounded values. The earlier footnote prints ceil-rounded 1-decimal upper bounds on Control S0 machine-noise floor (Windows: 2.2e-14, 1.6e-14, 4.2e-24; Linux: 2.3e-14, 1.4e-14, 4.3e-24)."
+    },
+    {
+      "file_pattern": "datos/v5/tabla_s15.md",
+      "line_contains": "El control exacto S0 recupera la solución generadora dentro de la precisión numérica del solucionador",
+      "family": "piso_ruido_maquina",
+      "bounds": [
+        {"name": "RMSE_S0_bound_1e-14", "scale": 1.0e-14, "atol": 1.0e-12},
+        {"name": "sesgo_S0_bound_1e-14", "scale": 1.0e-14, "atol": 1.0e-12},
+        {"name": "chi2_S0_bound_1e-24", "scale": 1.0e-24, "atol": 1.0e-22}
+      ],
+      "justificacion": "Spanish data-directory counterpart of Table S22 footnote (Control S0 machine-noise-floor bounds)."
+    }
+  ],
+  "tie_break_configs": {
+    "datos/aplicado/matriz.csv": {
+      "mode": "summary_row",
+      "selection_fields": ["inicio_elegido"],
+      "criterion_field": "rss_ajuste",
+      "solution_fields": ["beta", "gamma", "a", "b", "Tc", "rss_ajuste", "rss_train_predictor", "rss", "RMSE", "sesgo"]
+    },
+    "datos/aplicado/reajuste_omisiones.csv": {
+      "mode": "summary_row_suffixed",
+      "groups": [
+        {
+          "selection_field": "inicio_elegido_AB_fijo",
+          "criterion_field": "rss_train_AB_fijo",
+          "solution_fields": ["beta_AB_fijo", "gamma_AB_fijo", "a_AB_fijo", "b_AB_fijo", "Tc_AB_fijo", "rss_train_AB_fijo", "RMSE_AB_fijo"]
+        },
+        {
+          "selection_field": "inicio_elegido_AB_libre",
+          "criterion_field": "rss_train_AB_libre",
+          "solution_fields": ["beta_AB_libre", "gamma_AB_libre", "a_AB_libre", "b_AB_libre", "Tc_AB_libre", "rss_train_AB_libre", "RMSE_AB_libre"]
+        },
+        {
+          "selection_field": "inicio_elegido_BA_fijo",
+          "criterion_field": "rss_train_BA_fijo",
+          "solution_fields": ["beta_BA_fijo", "gamma_BA_fijo", "a_BA_fijo", "b_BA_fijo", "Tc_BA_fijo", "rss_train_BA_fijo", "RMSE_BA_fijo"]
+        },
+        {
+          "selection_field": "inicio_elegido_BA_libre",
+          "criterion_field": "rss_train_BA_libre",
+          "solution_fields": ["beta_BA_libre", "gamma_BA_libre", "a_BA_libre", "b_BA_libre", "Tc_BA_libre", "rss_train_BA_libre", "RMSE_BA_libre"]
+        }
+      ]
+    },
+    "datos/aplicado/ajustes_por_inicio.csv": {
+      "mode": "grouped_winner_bool",
+      "group_keys": ["evaluacion", "datos", "N", "ventana_T", "direccion", "Tc_fijo", "origen"],
+      "selection_field": "seleccionado",
+      "criterion_field": "rss_train",
+      "converged_field": "converged",
+      "estado_field": "estado",
+      "solution_fields": ["beta", "gamma", "a", "b", "Tc", "rss_train"]
+    },
+    "datos/aplicado/reajuste_arranques.csv": {
+      "mode": "grouped_winner_bool",
+      "group_keys": ["evaluacion", "datos", "N", "ventana_T", "bloque_omitido", "direccion", "Tc_fijo", "tratamiento"],
+      "selection_field": "seleccionado",
+      "criterion_field": "rss_train",
+      "converged_field": "converged",
+      "estado_field": "estado",
+      "solution_fields": ["beta", "gamma", "a", "b", "Tc", "rss_train"]
+    },
+    "datos/v6/perfil_tc_candidatos.csv": {
+      "mode": "grouped_winner_tags",
+      "group_keys": ["config", "Tc"],
+      "selection_field": "seleccion",
+      "tag_separator": ";",
+      "criterion_field": "rss",
+      "converged_field": "success",
+      "solution_fields": ["beta", "gamma", "a", "b", "rss"]
+    },
+    "datos/aplicado/resumen.json": {
+      "mode": "json_summary_dict",
+      "selection_field": "inicio_elegido",
+      "criterion_field": "rss_ajuste",
+      "solution_fields": ["beta", "gamma", "a", "b", "Tc", "rss_ajuste", "rss_train_predictor", "rss", "RMSE", "sesgo"]
+    },
+    "datos/resumen_ejecucion.json": {
+      "mode": "json_summary_dict",
+      "selection_field": "inicio_elegido",
+      "criterion_field": "rss_ajuste",
+      "solution_fields": ["beta", "gamma", "a", "b", "Tc", "rss_ajuste", "rss_train_predictor", "rss", "RMSE", "sesgo"]
+    },
+    "datos/v14_comparacion_tc/por_combinacion.json": {
+      "mode": "json_candidatos_tags",
+      "list_key": "candidatos",
+      "group_key": "Tc",
+      "selection_field": "seleccion",
+      "criterion_field": "rss",
+      "converged_field": "success",
+      "solution_fields": ["beta", "gamma", "a", "b", "rss"]
+    }
+  },
+  "markdown_sibling_sources": {
+    "datos/pareados/resumen.md": {
+      "parser": "pareados_resumen_md",
+      "siblings": ["datos/pareados/resumen.json"],
+      "justificacion": "Every printed descriptive statistic in datos/pareados/resumen.md originates from datos/pareados/resumen.json (reproduccion/_campana.py)."
+    },
+    "datos/v15_diagnostico_termico/tabla_suplementaria.md": {
+      "parser": "v15_tabla_suplementaria_md",
+      "siblings": [
+        "datos/v15_diagnostico_termico/resumen.json",
+        "datos/v15_diagnostico_termico/coincidencia_24K.csv"
+      ],
+      "justificacion": "Every printed table entry in datos/v15_diagnostico_termico/tabla_suplementaria.md originates from datos/v15_diagnostico_termico/resumen.json or coincidencia_24K.csv (reproduccion/_diagnostico_termico.py)."
+    }
+  },
+  "unselected_row_guards": {
+    "datos/v3/admisibilidad.csv": {
+      "require_both_actual_and_ref": {"admisible": "False"},
+      "family": "intento_no_seleccionado_o_no_convergido"
+    },
+    "datos/map/libre_kf.csv": {
+      "require_both_actual_and_ref": {"libre_admisible": "False", "kf_admisible": "False"},
+      "family": "intento_no_seleccionado_o_no_convergido"
+    }
+  },
+  "embedded_hash_configs": {
+    "datos/aplicado/resumen.json": {
+      "sha256_salidas": "datos/aplicado",
+      "sha256_V5": "datos/v5"
+    },
+    "datos/resumen_ejecucion.json": {
+      "resumen.APLICADO.sha256_salidas": "datos/aplicado",
+      "resumen.APLICADO.sha256_V5": "datos/v5"
+    }
+  },
+  "rules": [
+    {"file_pattern": "datos/v5/residuos_predictivos.csv", "row_filter": {"datos": ["S0", "S1"]}, "column_pattern": "M_exp", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v6/residuos_signed.csv", "row_filter": {"perfil": "Synt/*"}, "column_pattern": "M_exp", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/predicciones_por_fila.csv.gz", "row_filter": {"datos": ["S0", "S1"]}, "column_pattern": "M_observada", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/predicciones_por_fila.csv.gz", "row_filter": {"datos": ["S0", "S1"]}, "column_pattern": "M_sin_ruido", "family": "piso_ruido_maquina"},
+
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "row_filter": {"modelo": "libre", "indice": "18"}, "column_pattern": "beta0", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "row_filter": {"modelo": "libre", "indice": "18"}, "column_pattern": "gamma0", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "row_filter": {"origen": ["asc", "desc"]}, "column_pattern": "beta0", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "row_filter": {"origen": ["asc", "desc"]}, "column_pattern": "gamma0", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.candidatos[*].beta0", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.candidatos[*].gamma0", "family": "exponentes_y_parametros"},
+
+    {"file_pattern": "*", "column_pattern": "T_K", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "H_Oe", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "H_int_Oe", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "M_exp", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "M_observada", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "Tc_fijo", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "N", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "N_demag", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "beta_true", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "gamma_true", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "Tc_true", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "beta0", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "gamma0", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "Tc0", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "alfa", "family": "exacta"},
+    {"file_pattern": "*", "column_pattern": "rho_e2", "family": "exacta"},
+
+    {"file_pattern": "datos/pareados/*", "column_pattern": "hash_innovaciones", "family": "diagnostico_hash_innovaciones"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "*hash_innovaciones*", "family": "diagnostico_hash_innovaciones"},
+
+    {"file_pattern": "datos/aplicado/resumen.json", "column_pattern": "sha256_salidas.*", "family": "hash_embebido_de_salida"},
+    {"file_pattern": "datos/aplicado/resumen.json", "column_pattern": "sha256_V5.*", "family": "hash_embebido_de_salida"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "resumen.APLICADO.sha256_salidas.*", "family": "hash_embebido_de_salida"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "resumen.APLICADO.sha256_V5.*", "family": "hash_embebido_de_salida"},
+
+    {"file_pattern": "datos/aplicado/ajustes_por_inicio.csv", "row_filter": {"converged": "True", "estado": "ok"}, "column_pattern": "status", "family": "diagnostico_status_convergido"},
+    {"file_pattern": "datos/aplicado/reajuste_arranques.csv", "row_filter": {"converged": "True", "estado": "ok"}, "column_pattern": "status", "family": "diagnostico_status_convergido"},
+
+    {"file_pattern": "*", "column_pattern": "nfev", "family": "diagnostico_nfev"},
+    {"file_pattern": "*", "column_pattern": "*nfev*", "family": "diagnostico_nfev"},
+
+    {"file_pattern": "*", "column_pattern": "optimality", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "*", "column_pattern": "*optimality*", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "*", "column_pattern": "residual_fp", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "*", "column_pattern": "*residual_fp*", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v14_comparacion_tc/jacobianos.csv", "column_pattern": "max_abs_diff", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v14_comparacion_tc/jacobianos.csv", "column_pattern": "max_rel_diff", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/coincidencia_24K.csv", "column_pattern": "delta_gamma", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/coincidencia_24K.csv", "column_pattern": "delta_beta", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/coincidencia_24K.csv", "column_pattern": "delta_rss_rel", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/recorridos.csv", "column_pattern": "diff_gamma", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/recorridos.csv", "column_pattern": "diff_beta", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/recorridos.csv", "column_pattern": "diff_rss", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/resumen.json", "column_pattern": "*.max_abs_diff_gamma", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/resumen.json", "column_pattern": "*.max_abs_diff_beta", "family": "optimizador_diagnostico_convergencia"},
+    {"file_pattern": "datos/v15_diagnostico_termico/resumen.json", "column_pattern": "*.max_abs_diff_rss", "family": "optimizador_diagnostico_convergencia"},
+
+    {"file_pattern": "datos/aplicado/matriz.csv", "row_filter": {"datos": "S0", "evaluacion": "reevaluacion"}, "column_pattern": "rss", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "datos/aplicado/matriz.csv", "row_filter": {"datos": "S0", "evaluacion": "reevaluacion"}, "column_pattern": "rss_train_predictor", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "datos/aplicado/matriz.csv", "row_filter": {"datos": "S0", "evaluacion": "reevaluacion"}, "column_pattern": "RMSE", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/aplicado/matriz.csv", "row_filter": {"datos": "S0", "evaluacion": "reevaluacion"}, "column_pattern": "sesgo", "family": "exponentes_y_parametros"},
+
+    {"file_pattern": "datos/aplicado/generacion_controles.csv", "column_pattern": "cierre_generador_*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/predicciones_por_fila.csv.gz", "column_pattern": "cierre_relativo", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/reajuste_omisiones.csv", "column_pattern": "cierre_max_*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v6/diagnosticos_convergencia.csv", "column_pattern": "discrepancia", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v6/diagnosticos_convergencia.csv", "column_pattern": "x", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/pareados/exactos.csv", "column_pattern": "err_*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/pareados/exactos.csv", "column_pattern": "rss", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "rss_*", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "reduccion_rss*", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "c2", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "rms_residual", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "sqrt_rss_line_sst", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "row_filter": {"fuente": "P0_generador", "linea_exacta": "True"}, "column_pattern": "magnitud_cuadratica_norm", "family": "piso_ruido_curvatura_exacta"},
+    {"file_pattern": "datos/v5/prediccion_bidireccional.csv", "row_filter": {"datos": "S0"}, "column_pattern": "RMSE*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v5/prediccion_bidireccional.csv", "row_filter": {"datos": "S0"}, "column_pattern": "sesgo", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v5/prediccion_bidireccional.csv", "row_filter": {"datos": "S0"}, "column_pattern": "chi2_red_pred", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v5/prediccion_bidireccional.csv", "row_filter": {"datos": "S0"}, "column_pattern": "rss", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/*", "row_filter": {"datos": "S0"}, "column_pattern": "*RMSE*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/*", "row_filter": {"datos": "S0"}, "column_pattern": "*sesgo*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/*", "row_filter": {"datos": "S0"}, "column_pattern": "residuo*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/aplicado/*", "row_filter": {"datos": "S0"}, "column_pattern": "*rss*", "family": "piso_ruido_maquina"},
+    {"file_pattern": "datos/v5/residuos_predictivos.csv", "row_filter": {"datos": "S0"}, "column_pattern": "residuo", "family": "piso_ruido_maquina"},
+
+    {"file_pattern": "datos/v6/perfil_tc_nodos.csv", "column_pattern": "a", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_nodos.csv", "column_pattern": "b", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_nodos.csv", "column_pattern": "a_w", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_nodos.csv", "column_pattern": "b_w", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "column_pattern": "a", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "column_pattern": "b", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "column_pattern": "a0", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/perfil_tc_candidatos.csv", "column_pattern": "b0", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/ponderaciones.csv", "column_pattern": "a", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v6/ponderaciones.csv", "column_pattern": "b", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.a", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.b", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.a_w", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.b_w", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.a0", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/por_combinacion.json", "column_pattern": "*.b0", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "column_pattern": "a", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "column_pattern": "b", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "column_pattern": "a0", "family": "prefactores_extremos_perfil_tc"},
+    {"file_pattern": "datos/v14_comparacion_tc/intentos.csv", "column_pattern": "b0", "family": "prefactores_extremos_perfil_tc"},
+
+    {"file_pattern": "*", "column_pattern": "a", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "b", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "a_*", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "b_*", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "a0", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "b0", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "error_a", "family": "prefactores_ajuste"},
+    {"file_pattern": "*", "column_pattern": "error_b", "family": "prefactores_ajuste"},
+
+    {"file_pattern": "datos/fisica/curvatura_p1_replicas.csv", "column_pattern": "reduccion_rss", "family": "reduccion_rss_cancelacion"},
+    {"file_pattern": "datos/fisica/curvatura_por_isoterma.csv", "column_pattern": "reduccion_rss", "family": "reduccion_rss_cancelacion"},
+
+    {"file_pattern": "*", "column_pattern": "*rss*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "*RSS*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "*chi2*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "*residuo*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "*residual*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "sst", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "rms_*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "c2", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "M_pred*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "M_AN*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "*prediccion*", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "*", "column_pattern": "H_interno_predicho_Oe", "family": "residuos_y_predicciones_seleccionadas"},
+    {"file_pattern": "datos/aplicado/predicciones_por_fila.csv.gz", "column_pattern": "F", "family": "residuos_y_predicciones_seleccionadas"},
+
+    {"file_pattern": "tablas/*.md", "column_pattern": "line[*]", "family": "tablas_impresas"},
+    {"file_pattern": "tablas/*.tex", "column_pattern": "line[*]", "family": "tablas_impresas"},
+    {"file_pattern": "tablas/tabla_suplemento_S*.csv", "column_pattern": "Value", "family": "exponentes_y_parametros"},
+    {"file_pattern": "tablas/tabla_II_*.csv", "column_pattern": "RMSE_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "tablas/tabla_II_*.csv", "column_pattern": "Tc_*", "family": "exponentes_y_parametros"},
+
+    {"file_pattern": "datos/v3/amplitudes.csv", "column_pattern": "A_pp_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v3/escenarios.csv", "column_pattern": "A_pp", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "resumen.V3.A_pp_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "resumen.MAP.A_pp", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/resumen_ejecucion.json", "column_pattern": "*D_exp_K_global*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/influencia/intentos_auxiliares.csv", "column_pattern": "inicio_punto*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/pareados/intentos_map.csv", "column_pattern": "inicio_punto*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/influencia/reestimacion_congelada.csv", "column_pattern": "*inicio_punto*", "family": "exponentes_y_parametros"},
+
+    {"file_pattern": "*", "column_pattern": "*beta*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*gamma*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*Tc*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*T_c*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*D_T*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "D_exp", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "D_s", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*RMSE*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*rmse*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*sesgo*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*bias*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*r2*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*R_w*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "C", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "C_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "cambio_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "abs_cambio_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*efecto_reajuste*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "d_ln", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/influencia/omision_condicionada.csv", "column_pattern": "d", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "x_extrapolado", "family": "exponentes_y_parametros"},
+    {"file_pattern": "datos/v6/malla_perfil.csv", "column_pattern": "x", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "Q_rel*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "optimo", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "raiz", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "W_10", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "inferior", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "superior", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*media*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*desv*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*mediana*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*median_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*q05*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*q95*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*min*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*max*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*error_mc*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*freq_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*pendiente*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*intercepto*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*amplitud*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*contraste*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*cociente*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*sigma*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*curvatura*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*magnitud_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*sqrt_rss*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*reduccion_rss_rel*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*reduccion_rel*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*err_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*delta_*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*diff*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*secante*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*kappa*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*valor*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*d_log*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*ratio*", "family": "exponentes_y_parametros"},
+    {"file_pattern": "*", "column_pattern": "*peso*", "family": "exponentes_y_parametros"}
+  ]
+}

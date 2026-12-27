@@ -1,0 +1,16 @@
+{
+  "20-40": {
+    "mediana_MAP_materializada": 0.9961468587978859,
+    "mediana_recalculada": 0.9961468587978859,
+    "minimo_individual": 0.9418759852020141,
+    "maximo_individual": 0.9999258546997554,
+    "n_isotermas": 14
+  },
+  "30-40": {
+    "mediana_MAP_materializada": 0.9993390416922705,
+    "mediana_recalculada": 0.9993390416922705,
+    "minimo_individual": 0.9934234237175503,
+    "maximo_individual": 0.9998223815372874,
+    "n_isotermas": 14
+  }
+}

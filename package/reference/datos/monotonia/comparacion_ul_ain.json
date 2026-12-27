@@ -1,0 +1,51 @@
+{
+  "fuente": "Ul Ain et al., Scientific Reports 15, 41292 (2025), Tabla 1 p. 7",
+  "doi": "10.1038/s41598-025-25086-1",
+  "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638982/",
+  "tabla_1_publicada": [
+    {
+      "metodo": "MAP",
+      "beta": "0.257",
+      "beta_barra": null,
+      "gamma": "0.86",
+      "gamma_barra": null,
+      "Tc_publicada": "24"
+    },
+    {
+      "metodo": "Curvas Ms(T)/chi0^-1(T)",
+      "beta": "0.255",
+      "beta_barra": "0.004",
+      "gamma": "0.856",
+      "gamma_barra": "0.001",
+      "Tc_publicada": "24.6(1) inferior / 24.1(1) superior"
+    },
+    {
+      "metodo": "Kouvel-Fisher",
+      "beta": "0.257",
+      "beta_barra": "0.005",
+      "gamma": "0.864",
+      "gamma_barra": "0.001",
+      "Tc_publicada": "24.5(2) inferior / 24.0(1) superior"
+    },
+    {
+      "metodo": "Ajuste logaritmico",
+      "beta": "0.249",
+      "beta_barra": "0.002",
+      "gamma": "0.855",
+      "gamma_barra": "0.003",
+      "Tc_publicada": "24"
+    }
+  ],
+  "reanalisis_focal": {
+    "20-40": {
+      "beta": 0.2903890288723297,
+      "gamma": 0.8644442330690809
+    },
+    "30-40": {
+      "beta": 0.2932985919735036,
+      "gamma": 0.953072081811467
+    }
+  },
+  "gamma_amplia_vs_KF_proximidad": 0.8644442330690809,
+  "nota": "La proximidad entre el gamma focal de la ventana amplia y el gamma de Kouvel-Fisher publicado no establece reproduccion del mismo procedimiento."
+}

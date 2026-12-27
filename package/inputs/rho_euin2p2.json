@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "compound": "EuIn2P2",
+  "primary_source": {
+    "arxiv_id": "2410.05825v1",
+    "doi": "10.1103/PhysRevB.110.174425",
+    "citation": "T. Toliński, Qurat Ul Ain, K. Synoradzki, A. Łapiński, S. Zięba, T. Romanova, K. Singh, O. Pavlosiuk, P. Wiśniewski, and D. Kaczorowski, Evidence of variable range hopping in the Zintl phase EuIn2P2, arXiv:2410.05825v1 (8 Oct 2024); published as Phys. Rev. B 110, 174425 (2024), DOI: 10.1103/PhysRevB.110.174425.",
+    "locations": {
+      "a_angstrom": "p. 1 (§II, última línea): 'a = b = 4.087(1) Å'",
+      "c_angstrom": "p. 2 (§II, primera línea): 'and c = 17.622(4) Å'",
+      "Z": "p. 7 (§V, línea 1): 'EuIn2P2 contains two formula units per hexagonal unit cell'",
+      "measurement_temperature": "p. 1 (§II): 'XRD pattern measured at room temperature'",
+      "space_group_and_wyckoff": "p. 1 (§I, §II), p. 2 (Fig. 1a caption), p. 7 (§V)"
+    }
+  },
+  "crystallographic_parameters": {
+    "compound": "EuIn2P2",
+    "crystal_system": "hexagonal",
+    "space_group_hm": "P6_3/mmc",
+    "space_group_schoenflies": "D_6h^4",
+    "space_group_number": 194,
+    "Z": 2,
+    "a_angstrom": 4.087,
+    "sigma_a_angstrom": 0.001,
+    "c_angstrom": 17.622,
+    "sigma_c_angstrom": 0.004,
+    "wyckoff_sites": {
+      "Eu": {
+        "site": "2a",
+        "multiplicity": 2,
+        "coords": "(0, 0, 0)"
+      },
+      "In": {
+        "site": "4f",
+        "multiplicity": 4,
+        "coords": "(2/3, 1/3, u)"
+      },
+      "P": {
+        "site": "4f",
+        "multiplicity": 4,
+        "coords": "(1/3, 2/3, v)"
+      }
+    },
+    "measurement_method": "Powder XRD (Cu-Kalpha) with Rietveld refinement on ground single crystals",
+    "measurement_temperature": "room temperature (~295-300 K; reported as 'room temperature')"
+  },
+  "constants_and_atomic_weights": {
+    "avogadro_constant_mol_inv": 6.02214076e+23,
+    "avogadro_reference": "SI 2019 exact definition (CODATA 2018/2022)",
+    "atomic_weights_reference": "IUPAC Standard Atomic Weights 2021: T. Prohaska et al., Pure Appl. Chem. 94, 573-600 (2022), DOI: 10.1515/pac-2019-0603",
+    "atomic_weights_g_mol": {
+      "Eu": {
+        "value": 151.964,
+        "uncertainty": 0.001
+      },
+      "In": {
+        "value": 114.818,
+        "uncertainty": 0.001
+      },
+      "P": {
+        "value": 30.973761998,
+        "uncertainty": 0.000000005
+      }
+    }
+  },
+  "density": {
+    "volume_formula": "V = (sqrt(3)/2) * a^2 * c (hexagonal P6_3/mmc)",
+    "unit_cell_volume_angstrom3": 254.914831,
+    "sigma_unit_cell_volume_angstrom3": 0.137511,
+    "molar_mass_g_mol": 443.547523996,
+    "sigma_molar_mass_g_mol": 0.002236068,
+    "rho_m_g_cm3": 5.77862,
+    "sigma_rho_m_g_cm3": 0.003117,
+    "rho_m_relative_uncertainty_pct": 0.0539,
+    "four_pi_rho_oe_per_emu_g": 72.616283,
+    "sigma_four_pi_rho_oe_per_emu_g": 0.039174
+  },
+  "density_EDS": {
+    "rho_m_EDS_g_cm3": 5.892693,
+    "molar_mass_EDS_g_mol": 452.303408,
+    "delta_rho_pct": 1.9741,
+    "composition_EDS": {
+      "Eu": {
+        "value": 1.01,
+        "uncertainty": 0.03
+      },
+      "In": {
+        "value": 2.09,
+        "uncertainty": 0.06
+      },
+      "P": {
+        "value": 1.9,
+        "uncertainty": 0.06
+      }
+    },
+    "source_location": "arXiv:2410.05825v1, p. 2 (§II): Eu1.01(3)In2.09(6)P1.90(6)",
+    "note": "chequeo de sensibilidad composicional sobre la misma celda unitaria; la densidad cristalográfica canónica es rho_m."
+  }
+}

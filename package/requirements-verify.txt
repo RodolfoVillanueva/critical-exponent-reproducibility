@@ -1,0 +1,5 @@
+# Optional cross-platform verification dependencies (NOT required for scientific reproduction).
+# Used exclusively by tools/render_pdf_compare.py (invoked by tools/compare_outputs.py
+# in --equivalence numeric mode) to rasterize PDF figures at a fixed DPI for visual comparison.
+# Pin to the exact PyMuPDF version installed in the reference verification environment.
+PyMuPDF==1.28.0

@@ -1,0 +1,95 @@
+{
+  "fuente": "datos/pareados/contrastes.csv (escenario == P1)",
+  "definiciones": {
+    "D_gamma_map": "gamma30_MAP - gamma20_MAP (comparacion con el experimento)",
+    "contraste_D_gamma": "D_gamma_map - D_gamma_global (comparacion de estimadores)"
+  },
+  "identidades": {
+    "n_tentativas": 128,
+    "n_convergentes": 127,
+    "n_fallidas": 1,
+    "n_soporte_exacto": 87,
+    "n_convergentes_soporte_exacto": 86,
+    "n_convergentes_perdida_soporte": 41,
+    "n_admisibles_ambas_ventanas": 121,
+    "n_admisibles_soporte_exacto": 84,
+    "convergentes_es_principal_mas_perdida": 1,
+    "tentativas_es_convergentes_mas_fallidas": 1,
+    "soporte_exacto_incluye_convergentes": 1
+  },
+  "poblaciones": {
+    "convergentes": {
+      "n": 127,
+      "D_gamma_map": {
+        "n": 127,
+        "media": -0.006597638046443872,
+        "desv": 0.025679417955790693,
+        "min": -0.17855970263776055,
+        "max": 0.07520325467106159
+      },
+      "contraste_D_gamma": {
+        "n": 127,
+        "media": -0.006595972053386219,
+        "desv": 0.025683293476641503,
+        "min": -0.17859660697733848,
+        "max": 0.0752333877795276
+      }
+    },
+    "convergentes_soporte_exacto": {
+      "n": 86,
+      "D_gamma_map": {
+        "n": 86,
+        "media": -0.010636458308702145,
+        "desv": 0.02234784557657399,
+        "min": -0.17855970263776055,
+        "max": 0.007685661232563645
+      },
+      "contraste_D_gamma": {
+        "n": 86,
+        "media": -0.010636456192236974,
+        "desv": 0.022351664156353406,
+        "min": -0.17859660697733848,
+        "max": 0.007692480657031209
+      }
+    },
+    "convergentes_perdida_soporte": {
+      "n": 41,
+      "D_gamma_map": {
+        "n": 41,
+        "media": 0.0018740337231710432,
+        "desv": 0.03012137637681945,
+        "min": -0.15078352000128792,
+        "max": 0.07520325467106159
+      },
+      "contraste_D_gamma": {
+        "n": 41,
+        "media": 0.0018791897988373154,
+        "desv": 0.03012427766703094,
+        "min": -0.15078676518345224,
+        "max": 0.0752333877795276
+      }
+    },
+    "admisibles_soporte_exacto": {
+      "n": 84,
+      "D_gamma_map": {
+        "n": 84,
+        "media": -0.00789895632219812,
+        "desv": 0.010852895354445896,
+        "min": -0.04402459847691442,
+        "max": 0.007685661232563645
+      },
+      "contraste_D_gamma": {
+        "n": 84,
+        "media": -0.007899234997898075,
+        "desv": 0.010858301552960987,
+        "min": -0.04403173914505043,
+        "max": 0.007692480657031209
+      }
+    }
+  },
+  "maximos": {
+    "D_gamma_map_max_convergentes_127": 0.07520325467106159,
+    "D_gamma_map_max_principal_86": 0.007685661232563645,
+    "D_gamma_map_min_principal_86": -0.17855970263776055
+  }
+}

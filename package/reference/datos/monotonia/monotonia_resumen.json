@@ -1,0 +1,28 @@
+{
+  "0": {
+    "inversiones_totales": 0,
+    "inversiones_10_38": 0,
+    "campos_no_positivos": 0,
+    "inversiones_alto_campo_apl": 0,
+    "inversiones_alto_campo_int": 0,
+    "lineas_no_positivas": []
+  },
+  "0.333333": {
+    "inversiones_totales": 2,
+    "inversiones_10_38": 2,
+    "campos_no_positivos": 0,
+    "inversiones_alto_campo_apl": 0,
+    "inversiones_alto_campo_int": 0,
+    "lineas_no_positivas": []
+  },
+  "0.7": {
+    "inversiones_totales": 29,
+    "inversiones_10_38": 23,
+    "campos_no_positivos": 1,
+    "inversiones_alto_campo_apl": 0,
+    "inversiones_alto_campo_int": 0,
+    "lineas_no_positivas": [
+      5485
+    ]
+  }
+}

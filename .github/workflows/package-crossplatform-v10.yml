@@ -1,0 +1,123 @@
+name: package-crossplatform-v10
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  linux-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.10"
+      - name: Install pinned requirements and verification dependencies
+        run: |
+          python -m pip install -r package/requirements.txt
+          python -m pip install -r package/requirements-verify.txt
+      - name: Integrity check (MANIFEST.sha256)
+        run: python package_tools/check_package.py package --report reports/linux_check_package.json
+      - name: Full reproduction (numeric equivalence)
+        run: python package/tools/reproduce.py --full --equivalence numeric --output-dir out_full --report reports/linux_full.json
+      - name: Verify S25.2 screen and S22 maxima
+        run: python package/platforms/screen.py --actual out_full > reports/linux_screen.json
+      - name: Full test suite (numeric equivalence)
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package/tools/reproduce.py --tests full --equivalence numeric --output-dir out_full --report reports/linux_tests_full.json
+      - name: Platform reconciliation CSV
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package_tools/reconcile_platform.py --actual out_full --reference package/reference --out reports/reconciliation_linux.csv --summary-json reports/reconciliation_linux_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-reports
+          retention-days: 3
+          path: |
+            reports/
+            out_full/datos/
+            out_full/tablas/
+            out_full/figuras_suplementarias/figura_S2.*
+
+  macos-full:
+    runs-on: macos-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.10"
+      - name: Install pinned requirements and verification dependencies
+        run: |
+          python -m pip install -r package/requirements.txt
+          python -m pip install -r package/requirements-verify.txt
+      - name: Integrity check (MANIFEST.sha256)
+        run: python package_tools/check_package.py package --report reports/macos_check_package.json
+      - name: Full reproduction (numeric equivalence)
+        run: python package/tools/reproduce.py --full --equivalence numeric --output-dir out_full --report reports/macos_full.json
+      - name: Verify S25.2 screen and S22 maxima
+        run: python package/platforms/screen.py --actual out_full > reports/macos_screen.json
+      - name: Full test suite (numeric equivalence)
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package/tools/reproduce.py --tests full --equivalence numeric --output-dir out_full --report reports/macos_tests_full.json
+      - name: Platform reconciliation CSV
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package_tools/reconcile_platform.py --actual out_full --reference package/reference --out reports/reconciliation_macos.csv --summary-json reports/reconciliation_macos_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-reports
+          retention-days: 3
+          path: |
+            reports/
+            out_full/datos/
+            out_full/tablas/
+            out_full/figuras_suplementarias/figura_S2.*
+
+  windows-full:
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.10"
+      - name: Install pinned requirements and verification dependencies
+        run: |
+          python -m pip install -r package/requirements.txt
+          python -m pip install -r package/requirements-verify.txt
+      - name: Integrity check (MANIFEST.sha256)
+        run: python package_tools/check_package.py package --report reports/windows_check_package.json
+      - name: Full reproduction (numeric equivalence; strict identity is verified only in the frozen reference environment)
+        run: python package/tools/reproduce.py --full --equivalence numeric --output-dir out_full --report reports/windows_full.json
+      - name: Verify S25.2 screen and S22 maxima
+        run: python package/platforms/screen.py --actual out_full > reports/windows_screen.json
+      - name: Full test suite (numeric equivalence)
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package/tools/reproduce.py --tests full --equivalence numeric --output-dir out_full --report reports/windows_tests_full.json
+      - name: Platform reconciliation CSV
+        if: ${{ !cancelled() && hashFiles('out_full/datos/v3/admisibilidad.csv') != '' }}
+        run: python package_tools/reconcile_platform.py --actual out_full --reference package/reference --out reports/reconciliation_windows.csv --summary-json reports/reconciliation_windows_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-reports
+          retention-days: 3
+          path: |
+            reports/
+            out_full/datos/
+            out_full/tablas/
+            out_full/figuras_suplementarias/figura_S2.*

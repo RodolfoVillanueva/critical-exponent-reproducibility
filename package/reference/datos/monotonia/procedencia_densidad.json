@@ -1,0 +1,29 @@
+{
+  "fuente_primaria": "T. Toliński, Qurat Ul Ain, K. Synoradzki, A. Łapiński, S. Zięba, T. Romanova, K. Singh, O. Pavlosiuk, P. Wiśniewski, and D. Kaczorowski, Evidence of variable range hopping in the Zintl phase EuIn2P2, arXiv:2410.05825v1 (8 Oct 2024); published as Phys. Rev. B 110, 174425 (2024), DOI: 10.1103/PhysRevB.110.174425.",
+  "doi": "10.1103/PhysRevB.110.174425",
+  "arxiv": "2410.05825v1",
+  "localizaciones": {
+    "a_angstrom": "p. 1 (§II, última línea): 'a = b = 4.087(1) Å'",
+    "c_angstrom": "p. 2 (§II, primera línea): 'and c = 17.622(4) Å'",
+    "Z": "p. 7 (§V, línea 1): 'EuIn2P2 contains two formula units per hexagonal unit cell'",
+    "measurement_temperature": "p. 1 (§II): 'XRD pattern measured at room temperature'",
+    "space_group_and_wyckoff": "p. 1 (§I, §II), p. 2 (Fig. 1a caption), p. 7 (§V)"
+  },
+  "parametros": {
+    "a_angstrom": 4.087,
+    "sigma_a_angstrom": 0.001,
+    "c_angstrom": 17.622,
+    "sigma_c_angstrom": 0.004,
+    "Z": 2,
+    "medicion": "room temperature (~295-300 K; reported as 'room temperature')"
+  },
+  "densidad_estequiometrica_g_cm3": 5.77862,
+  "recibo_promocion": {
+    "ruta": "sources/_quarantine/_receipts/f29273d22a404945384995224ea2cfa3502b8b1c28a473c6126b7dbc2b66ebce.json",
+    "nombre_archivo": "arxiv_2410.05825v1_Tolinski_2024_EuIn2P2.pdf",
+    "sha_cuarentena": "f29273d22a404945384995224ea2cfa3502b8b1c28a473c6126b7dbc2b66ebce",
+    "sha_promovido_registrado": "8a805a05f6b4af98781a056a5c00792447325a7fbb79effbc223a761cea84900",
+    "sha_promovido_recomputado": "8a805a05f6b4af98781a056a5c00792447325a7fbb79effbc223a761cea84900",
+    "verificado": true
+  }
+}

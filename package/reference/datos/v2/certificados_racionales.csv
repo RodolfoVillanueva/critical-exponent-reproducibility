@@ -1,0 +1,8 @@
+celda,b_w,g_w,u_w,v_w,dW,sW,rho,en_banda_b,en_banda_g,en_banda_u,en_banda_v,dW_ok,en_banda_d,sW_ok,en_banda_s,rho_admisible,ok
+P2_c_loglog,249/1000,171/200,1/500,3/1000,368/83,3/100,2765111/315400000,True,True,True,True,True,True,True,True,True,True
+P2_ab_curvas,9/40,1067/1000,1/1000,29/20000,1292/225,12001/810000,58225861/59410560,True,True,True,True,True,True,True,True,True,True
+As2_c_curvas,61/250,807/1000,3/1000,3/1000,1051/244,3/100,74235723/82045000,True,True,True,True,True,True,True,True,True,True
+As2_c_KF,253/1000,819/1000,1/250,1/200,1072/253,1/25,7163886/10278125,True,True,True,True,True,True,True,True,True,True
+As2_c_loglog,61/250,409/500,301/200000,299/200000,531/122,35187/2381440,34992757235/35926160816,True,True,True,True,True,True,True,True,True,True
+As2_ab_KF,243/1000,887/1000,71/20000,3/1000,1130/243,1015411/23619600,213470690893/244854576000,True,True,True,True,True,True,True,True,True,True
+As2_ab_loglog,4929/20000,9/10,1/1000,1/1000,7643/1643,41723041/3239338800,245317528570773/420608000000000,True,True,True,True,True,True,True,True,True,True

@@ -1,0 +1,4 @@
+Description,Context,Value
+"bias (A→B, fixed T_c)",emu/g,0.040413556925308326
+"bias (A→B, free T_c)",emu/g,-0.5878217470936143
+"RMSE (control, A→B, fixed T_c)",synthetic control,0.010832873686622236

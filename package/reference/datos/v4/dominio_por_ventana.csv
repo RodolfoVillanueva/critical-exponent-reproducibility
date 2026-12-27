@@ -1,0 +1,9 @@
+orientacion,dominio,n_isotermas,min_abs_t
+c,archivo_completo,21,3.0000000000048505e-05
+c,filtro_nominal_10_38,14,3.0000000000048505e-05
+c,ramas_7_6,13,0.08328875000000006
+c,ajuste_global_amplio,14,3.0000000000048505e-05
+ab,archivo_completo,19,2.124999999993567e-05
+ab,filtro_nominal_10_38,14,2.124999999993567e-05
+ab,ramas_7_6,13,0.08330500000000003
+ab,ajuste_global_amplio,14,2.124999999993567e-05

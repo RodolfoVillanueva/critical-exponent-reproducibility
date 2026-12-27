@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this version of the software and the original experimental dataset."
+title: "Reproducibility package for Nominal precision, stability, and predictive transfer in critical-exponent analysis of layered magnets"
+type: software
+authors:
+  - family-names: "Villanueva"
+    given-names: "Rodolfo Martín"
+    orcid: "https://orcid.org/0009-0003-6926-6659"
+version: "1.0"
+doi: "10.5281/zenodo.25671319"
+license: MIT

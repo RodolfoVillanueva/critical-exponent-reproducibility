@@ -1,0 +1,11 @@
+{
+  "b_beta": "0.008334518360075864",
+  "b_gamma": "0.03198984252911471",
+  "b_beta_sq_exacto": "867/12481250",
+  "b_gamma_sq_exacto": "204363/199700000",
+  "region_de_fallo": "sigma_beta >= b_beta Y sigma_gamma >= b_gamma",
+  "frontera_semirrecta_beta": "sigma_beta == b_beta, sigma_gamma >= b_gamma",
+  "frontera_semirrecta_gamma": "sigma_gamma == b_gamma, sigma_beta >= b_beta",
+  "vertice": "(b_beta, b_gamma)",
+  "coordenada_igual_puede_resolver": true
+}

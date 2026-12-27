@@ -1,0 +1,26 @@
+{
+  "N=0.000000/20-40": {
+    "n_iso": 14,
+    "n_pts": 3425,
+    "hash_datos": "c75270380cd772e8c4498476b6150898c27d4727542ae6c163bf7d2f3cafd4a1",
+    "hash_ids": "936ecf35e4a10634fef7c76801b9589d9581495d6eafc76d7284059f293e6d1b"
+  },
+  "N=0.000000/30-40": {
+    "n_iso": 14,
+    "n_pts": 1703,
+    "hash_datos": "e2f8cdbe7b68be596c0ee69c7a2fdb84bc9e1a8883bb0fe651b237e5318cc42d",
+    "hash_ids": "78f11712f9ce273f6532921c7bd40d0721126e68560ceac1b9f94327f419f6f4"
+  },
+  "N=0.333333/20-40": {
+    "n_iso": 14,
+    "n_pts": 3456,
+    "hash_datos": "667828b8d0c3fef53cccfe32bf9215a0f5db350a1db108cd45a9284307fa3e15",
+    "hash_ids": "236ff92c622f788e96a9a7ad67afdace029a8e77003fb746a559627af123bc97"
+  },
+  "N=0.333333/30-40": {
+    "n_iso": 14,
+    "n_pts": 1717,
+    "hash_datos": "f5c3f0535c0920d4ef0f16b6e13612f9a977166d0e1ce404c3442ad845a09c1c",
+    "hash_ids": "11a8c5010a71194ae88cb469901b3a73525d8c1935eaf8f15ba9a1b3cf1b9444"
+  }
+}

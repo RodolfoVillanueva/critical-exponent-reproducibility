@@ -1,0 +1,14 @@
+{
+  "inferior": {
+    "n": 7,
+    "pendiente_completa": 0.0029095599137128544,
+    "intercepto_completo": 0.0408548604615158,
+    "r2": 0.10720219558430955
+  },
+  "superior": {
+    "n": 6,
+    "pendiente_completa": 0.0886278700266608,
+    "intercepto_completo": -0.19150186040956577,
+    "r2": 0.9460557900005008
+  }
+}

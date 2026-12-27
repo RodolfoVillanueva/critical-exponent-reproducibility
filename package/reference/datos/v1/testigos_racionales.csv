@@ -1,0 +1,3 @@
+unidad,ruta,en_banda_b,en_banda_g,en_banda_u,en_banda_v,A_w,B_w,smin,smax,s_lo,s_hi,barra_ok,rho,rho_admisible
+A019,iMAP,True,True,True,True,3/98,4735/57624,2971/57624,6499/57624,9/200,11/200,True,1,True
+A012-013,KF-c,True,True,True,True,1/22,20/363,7/726,73/726,1/200,3/200,True,6590731/6600000,True

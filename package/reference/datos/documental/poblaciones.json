@@ -1,0 +1,30 @@
+{
+  "resolucion_nominal_filas": 12,
+  "escala_estadistica_registros": 13,
+  "widom_unidades": 12,
+  "widom_rutas": 25,
+  "compatibilidad_simultanea_celdas": 12,
+  "widom_rutas_por_clase": {
+    "C": 17,
+    "R": 2,
+    "X": 6
+  },
+  "widom_unidades_por_clase": {
+    "C": 7,
+    "R": 1,
+    "X": 4
+  },
+  "compatibilidad_simultanea_celdas_por_clase": {
+    "C": 3,
+    "R": 4,
+    "X": 5,
+    "No_resuelto": 0
+  },
+  "claves_inclusion": {
+    "resolucion_nominal_filas": "12 filas del recuento primario con sigma_beta y sigma_gamma documentados (c2_primary_audit_recount_v0.2.csv).",
+    "escala_estadistica_registros": "13 registros del universo de documentación de escala estadística (articulo + escala documentada).",
+    "widom_unidades": "12 unidades consolidadas bajo precisión primaria/convención principal, excluidas las variantes documentales y las rutas no incorporadas al resultado vigente.",
+    "widom_rutas": "25 rutas método por estudio incorporadas al agregado canónico (excluidas rama_documental=variante_documental).",
+    "compatibilidad_simultanea_celdas": "12 celdas compuesto×orientación×método de la tabla simultánea EuIn₂X₂ (v2_simultaneo), clasificadas por cota exacta."
+  }
+}

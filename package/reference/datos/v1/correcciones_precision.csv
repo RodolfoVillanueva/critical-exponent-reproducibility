@@ -1,0 +1,8 @@
+unidad,ruta,beta,gamma,delta
+A001,MAP-text,,,5.070
+A001,KF-text,0.240,1.000,
+A002,KF,0.200,,7.40
+A009,KF,0.260,,
+A010,MAP,,0.90,3.00
+A018,reported-final (=MAP),0.170,,
+A019,MEC,0.30,,
